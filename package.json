@@ -1,0 +1,8 @@
+{
+  "name": "ashford-terminal",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ashford Capital Market Intelligence Terminal",
+  "scripts": { "start": "node server/server.js", "test": "node --test tests/*.test.js" },
+  "engines": { "node": ">=18" }
+}

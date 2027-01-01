@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashford Capital — Market Intelligence Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/intelligence.css">
+</head>
+<body>
+<nav class="rail" aria-label="Sections">
+  <div class="rail-brand">Ashford Capital</div><div class="rail-sub">Market Intelligence</div>
+  <a href="#brief">Briefing</a>
+  <a href="#analysis">Analysis</a>
+  <a href="#assets">Cross-asset map</a>
+  <a href="#watch">What to monitor</a>
+  <a href="#conflicts">Conflicting signals</a>
+  <a href="#timeline">Timeline</a>
+  <div class="gap">Inputs</div>
+  <a href="#data">Market data</a>
+  <a href="#settings">Settings</a>
+</nav>
+
+<div class="terminal">
+  <header class="top">
+    <form class="news-form" id="newsForm" role="search">
+      <input id="newsQuery" placeholder="Search live news: Fed, crude oil, RBI…  ( / )" autocomplete="off" aria-label="Search live news">
+      <button class="btn">Search news</button>
+    </form>
+    <div class="status-pills" id="pills"></div>
+  </header>
+
+  <div class="control-row">
+    <textarea id="input" rows="2" placeholder="Paste a news article, research note or announcement, then press Analyse" aria-label="Source text"></textarea>
+    <input type="file" id="file" accept=".txt,.md,.json,.docx,.pdf" hidden>
+    <button class="btn" id="analyseBtn">Analyse</button>
+    <button class="btn" id="uploadBtn">Upload file</button>
+    <button class="btn" id="sampleBtn" title="Invented figures, for a tour of the terminal">Load demo</button>
+  </div>
+  <div class="error-banner hidden" id="banner" role="status"><span id="bannerText"></span><button id="bannerClose" aria-label="Dismiss">×</button></div>
+  <section class="panel hidden" id="newsPanel"></section>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="term-footer"><span>Educational analysis. Not a signal or investment advice.</span><span>Ashford Capital</span></footer>
+</div>
+
+<button class="chat-fab" id="chatFab" aria-label="Open terminal assistant">Ask</button>
+<div class="chat-panel hidden" id="chatPanel">
+  <div class="chat-head"><div><div class="chat-head-title">Terminal Assistant</div><div class="chat-head-sub">Explains what is on screen</div></div>
+    <button class="detail-close" id="chatClose" aria-label="Close assistant">×</button></div>
+  <div class="chat-messages" id="chatLog"></div>
+  <form class="chat-input-row" id="chatForm">
+    <textarea id="chatInput" class="chat-input" rows="1" placeholder="Ask about this analysis…" aria-label="Question"></textarea>
+    <button class="btn">Send</button>
+  </form>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/frameworks.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/services.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
